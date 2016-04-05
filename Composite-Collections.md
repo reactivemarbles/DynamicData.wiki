@@ -27,10 +27,8 @@ combined.Add(list3);
 //The operators look after themselves 
 var inAll = combined.And();
 var inAny = combined.Or();
-var inOnlyOne= combined.Xor();
+var inOnlyOne = combined.Xor();
 var inFirstAndNotAnyOther = combined.Except();
 ```
 
 These operators produce an observable with the same signature as a single observable list. And even better than that, it is optimised to give the best possible performance.
-
-
