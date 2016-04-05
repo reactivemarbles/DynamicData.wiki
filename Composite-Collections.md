@@ -5,11 +5,10 @@ var a = new SourceList<int>();
 var b = new SourceList<int>();
 var c = new SourceList<int>();
 
-var result = a.Connect().Or(b.Connect()).Or(c.Connect());    //a logical OR
-var result = a.Connect().And(b.Connect()).And(c.Connect());  //a logical AND
-var result = a.Connect().Xor(b.Connect()).Xor(c.Connect());  //a logical Exclusive OR
-var result = a.Connect().Except(b.Connect()).Except(c.Connect());  //a logical Except. i.e. items in a and not (b or c)
-//same syntax for Xor and Except
+var inAll = a.Connect().Or(b.Connect()).Or(c.Connect());    //a logical OR
+var inAny = a.Connect().And(b.Connect()).And(c.Connect());  //a logical AND
+var inOnlyOne = a.Connect().Xor(b.Connect()).Xor(c.Connect());  //a logical Exclusive OR
+var inFirstAndNotAnyOther = a.Connect().Except(b.Connect()).Except(c.Connect());  //a logical Except. i.e. items in a and not (b or c)
 ```
 From version 4.6 you can now dynamically add or remove collections which are logically combined.
 
