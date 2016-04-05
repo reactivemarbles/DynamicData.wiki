@@ -33,3 +33,5 @@ var inFirstAndNotAnyOther = combined.Except();
 ```
 
 These operators produce an observable with the same signature as a single observable list. And even better than that, it is optimised to give the best possible performance.
+
+Exactly the same functionality and semantics apply to the observable cache.
