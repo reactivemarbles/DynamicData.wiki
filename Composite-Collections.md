@@ -1,6 +1,17 @@
-Dynamic data previously has the capability of applying logic operators to reactive collections.
+Dynamic data previously has the capability of applying logic operators to reactive collections.  For example, you could  combine the results of multiple collections as follows.
 
-For example, you could do this combine the results of multiple collections
+```
+var a = new SourceList<int>();
+var b = new SourceList<int>();
+var c = new SourceList<int>();
+
+var result = a.Connect().Or(b.Connect()).Or(c.Connect());    //a logical OR
+var result = a.Connect().And(b.Connect()).And(c.Connect());  //a logical AND
+var result = a.Connect().Xor(b.Connect()).Xor(c.Connect());  //a logical Exclusive OR
+var result = a.Connect().Except(b.Connect()).Except(c.Connect());  //a logical Except. i.e. items in a and not (b or c)
+//same syntax for Xor and Except
+```
+From version 4.6 you can now dynamically add or remove collections which are logically combined.
 
 ```cs
 var list1 = new SourceList<int>();
@@ -20,3 +31,7 @@ var inAny = combined.Or();
 var inOnlyOne= combined.Xor();
 var inFirstAndNotAnyOther = combined.Except();
 ```
+
+These operators produce an observable with the same signature as a single observable list. And even better than that, it is optimised to give the best possible performance.
+
+
