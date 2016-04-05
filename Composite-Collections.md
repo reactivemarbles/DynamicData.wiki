@@ -1,4 +1,4 @@
-Dynamic data previously has the capability of applying logic operators to reactive collections.  For example, you could  combine the results of multiple collections as follows.
+Dynamic data has always had the capability of applying logic operators to reactive collections.  For example, you could  combine the results of multiple collections as follows.
 
 ```
 var a = new SourceList<int>();
