@@ -13,6 +13,7 @@ var inFirstAndNotAnyOther = a.Connect().Except(b.Connect()).Except(c.Connect());
 From version 4.6 you can now dynamically add or remove collections which are logically combined.
 
 ```cs
+//child lists can be amended any time
 var list1 = new SourceList<int>();
 var list2 = new SourceList<int>();
 var list3  = new SourceList<int>();
