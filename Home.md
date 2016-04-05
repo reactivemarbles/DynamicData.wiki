@@ -17,4 +17,13 @@ At any time ```people``` can be amended and the rest takes care of itself.
 
 So far very easy and it is. But as I said there are loads of operators. Even without counting overloads, the observable cache has over 60 operators and the observable list has over 40 operators so there is loads to learn but each thing you learn can save you countless lines of code when maintaining collections.
 
+If you want to know more, here are some links
 
+[Dynamic Data ReadMe](https://github.com/RolandPheasant/DynamicData)
+[ObservableCache at a glance](http://dynamic-data.org/2015/08/12/observable-cache-at-a-glance/)
+[ObservableList at a glance](http://dynamic-data.org/2015/07/27/observable-list-at-a-glance/)
+
+If you prefer to see dynamic data in action
+
+[Dynamic Trader](https://github.com/RolandPheasant/Dynamic.Trader) which is a simple trading system.
+[Tail Blazer](https://github.com/RolandPheasant/TailBlazer) which is an enterprise standard log tail system.
