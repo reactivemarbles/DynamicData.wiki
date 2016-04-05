@@ -19,11 +19,12 @@ So far very easy and it is. But as I said there are loads of operators. Even wit
 
 If you want to know more, here are some links
 
-[Dynamic Data ReadMe](https://github.com/RolandPheasant/DynamicData)
-[ObservableCache at a glance](http://dynamic-data.org/2015/08/12/observable-cache-at-a-glance/)
-[ObservableList at a glance](http://dynamic-data.org/2015/07/27/observable-list-at-a-glance/)
+* [Dynamic Data ReadMe](https://github.com/RolandPheasant/DynamicData)
+* [ObservableCache at a glance](http://dynamic-data.org/2015/08/12/observable-cache-at-a-glance/)
+* [ObservableList at a glance](http://dynamic-data.org/2015/07/27/observable-list-at-a-glance/)
 
 If you prefer to see dynamic data in action
 
-[Dynamic Trader](https://github.com/RolandPheasant/Dynamic.Trader) which is a simple trading system.
-[Tail Blazer](https://github.com/RolandPheasant/TailBlazer) which is an enterprise standard log tail system.
+* [Dynamic Trader](https://github.com/RolandPheasant/Dynamic.Trader) which is a simple trading system.
+* [Tail Blazer](https://github.com/RolandPheasant/TailBlazer) which is an enterprise standard log tail system.
+
