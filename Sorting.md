@@ -59,4 +59,4 @@ var propertyChanges = list.Connect().WhenPropertyChanged(p => p.Age)
 	
 var sorted = list.Connect().Sort(myComparer, resort: propertyChanges);
 ```
-The reason I have not created an automatic sorter is the consumer only has to do a small amount of plumbing yet they are empowered to optimise the performance i.e. if the object sorts after each change, performance would be poor when the are a large number of successive property changes.
+The reason I have not created an automatic sorter is the consumer only has to do a small amount of plumbing yet they are empowered to optimise the performance i.e. if the object sorts after each change, performance would be poor when there are a large number of successive property changes.
