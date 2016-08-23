@@ -51,7 +51,7 @@ var sorted = list.Connect().Sort(myComparer, resort: resortObservable)
 ```
 The resort overload is an optimised means of reordering. The observable is a simple instruction to say there is a need to re-evaluate the sorted set. The difference between this and changing comparer is the algorithm will only move items which have changed, whereas changing the comparer will force the entire set to be reordered.
 
-So how do you produces the resort sequence.  In the case of property changes I usually do something like this 
+In the case of property changes I usually resort like this.
 ```cs
 var propertyChanges = list.Connect().WhenPropertyChanged(p => p.Age)
 	.Throttle(TimeSpan.FromMilliseconds(250))
