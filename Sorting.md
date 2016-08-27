@@ -20,7 +20,7 @@ If the values which you are sorting on are immutable the following option can be
 ```cs
 var sorted = list.Connect().Sort(myComparer, SortOptions.UseBinarySearch);
 ```
-```SortOptions.UseBinarySearch``` allows the algorithm to find existing items and to determine insert poritions using binary search algorithm. If the values are mutable and this option is specified an exception will be thrown.
+```SortOptions.UseBinarySearch``` allows the algorithm to find existing items and to determine insert positions using binary search algorithm. If the values are mutable and this option is specified an exception will be thrown.
 
 Another optimisation when using large data sets is to specify a reset threshold.  When sorting, the algorithm has to either find the position of an item which is to be removed and the insert position of a new item.  For large numbers of changes finding the position for each item can be very slow.  The reset threshold is used to instruct the algorithm to re-sort all items when the total number of changes exceeds the threshold.
 
