@@ -1,6 +1,6 @@
 Perhaps one of the most common questions I am asked with dynamic data is about sorting data.  The observable cache has for years had many sorting options yet the observable list has been lacking anything but basic sorting. This has been rectified from Dynamic Data v5  (if using Rx v3) or v4.8.1 (if using Rx 2.2.5).
 
-The example here illustrates sort an observable list only. The observable cache sorting options are almost identical and are not shown here.
+The example here illustrates sorting an observable list only. The observable cache sorting options are almost identical and are not shown here.
 
 ### The basics
 
