@@ -6,7 +6,7 @@ For a period of time I will also maintain v4 which is based on Rx 2.2. The reaso
 
 ## Anything else?
 
-Aside from some internal code cleaning, minor optimisations and a couple of extra overloads the only major new operator is SQL style joins have been included. See [Sql style joins](https://github.com/RolandPheasant/DynamicData/wiki/Joining-items-within-dynamic-collections)
+Aside from some internal code cleaning, minor optimisations and a couple of extra overloads the only major new operator is SQL style joins have been included. See [Sql style joins](https://github.com/RolandPheasant/DynamicData/wiki/Sql-style-joins)
 
 ## A Note in ReactiveUI
 
