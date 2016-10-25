@@ -6,11 +6,11 @@ var person  = new SourceCache<Person, int>(p => p.Id);
 var address = new SourceCache<Address, int>(a => a.Id);
 ```
 
-There collections are made observable by calling the ```Connect()``` method
+These collections are made observable by calling the ```Connect()``` method
 
 ```
 var personObservable =  person.Connect();
-var addressObservable =  address .Connect();
+var addressObservable =  address.Connect();
 ```
 
 The results of the underlying data can be combined as follows
@@ -21,6 +21,6 @@ var personWithAddress = personObservable.InnerJoin(addressObservable , a => a.Pe
 	                return new PersonWithAddress(person, address);
 	            })
 ```
-This examples show an InnerJoin. As data changes in person or in address a PersonWithAddress object will be produced when there is a matching record in both data sources.
+This examples show an InnerJoin. As data changes in Person or in Address a PersonWithAddress object will be produced when there is a matching record in both data sources.
 
-The are also operator for FullJoin, LeftJoin and RightJoin,  all of these follow the same the rules as SQL joins.  These operators produces one-to-one data mappings. In the future there will also be variants of these operators which produce one-to-many mappings.
+There are also operators for FullJoin, LeftJoin and RightJoin,  all of these follow the same the rules as SQL joins.  These operators produces one-to-one data mappings. In the future there will also be variants of these operators which produce one-to-many mappings.
