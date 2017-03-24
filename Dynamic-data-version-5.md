@@ -10,4 +10,4 @@ Aside from some internal code cleaning, minor optimisations and a couple of extr
 
 ## A note on ReactiveUI
 
-I will include new adaptors for ReactiveUI when v7 is released
+I will include new adaptors for ReactiveUI when v8 is released
