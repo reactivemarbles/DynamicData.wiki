@@ -42,13 +42,13 @@ However I would only use this approach as a first step. Assuming ```myList``` is
 
 ```
 var myList = new SourceList<T>() 
-var myConnection = myList.Connect()//connect changes
+var myConnection = myList.Connect() //make the source an observable change set
 	.\\some other operation
 ```
 or similarly for the observable cache 
 ```
 var myCache = new SourceCache<T, int>(t=>t.Id) 
-var myConnection = myCache.Connect() 
+var myConnection = myCache.Connect() //make the source an observable change set
 	.\\some other operation
 ```
 
