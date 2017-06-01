@@ -1,0 +1,74 @@
+
+This document is targeted towards users who are currently using ReactiveUI and would like to know more about DynamicData, what it is and what benefits it can give.
+
+In this document I will not try to explain the range what dynamic data can do as this is well documented elsewhere. However if you are new to it all, here are some links to give you some insight into the breadth of what can be achieved when using the library.
+
+ - [Dynamic Data Homepage](https://github.com/RolandPheasant/DynamicData) - where the code lives.
+ - [Dynamic Trader](https://github.com/RolandPheasant/DynamicData) - a dynamic data equivalent to reactive trader.
+ -  [The Snippets Project](https://github.com/RolandPheasant/DynamicData.Snippets) -  adhoc examples with unit tests which is used to answer questions from the community
+
+## What is it
+
+DynamicData is reactive collections based on Rx.Net.  The idea is you create a collection and maintain these collections like you would do for any other collection. So far nothing that interesting, however the collections provided by the library (either an observable cache or an observable list) provide an API which allows the consumers to observe changes and act on those changes. The changes are accessible via  ```.Connect()```  which provides notifications of what has changed within the collection. The convention in dynamic data is that any consumer which calls ```Connect``` receive a notification of any items which are already in the collection plus subsequent changes. These changes are transmitted via the monad of DynamicData which is the observable change set.  The simplicity of this concept enables the definition of a myriad of specialised operators which allows the consumer to easily define how they want the results of the reactive chain to be shaped and how it should behave.
+
+
+## What it is not
+
+Dynamic data collections are not an alternative implementation to ```ObservableCollection<T>```.   The architecture of it has been based first and foremost on domain driven concepts. The idea is you load and maintain your data in one of the provided collections which can then use operators to manipulate the data without the complexity of managing collections. It can be used to react to your collections however you want, be it binding to a screen or producing some other kind of notification. The collections can be connected to as many times as required and a single collection can in turn become there source of many other derived collections.
+
+## For ReactiveUI users
+  
+Dynamic data is also not an alternative to ReactiveUI. ReactiveUI is a cross platform MVVM library whereas DynamicData is a cross platform library which aims take the pain out of the management of in memory data. They are sister projects, complement each other and are easily used side by side.
+
+If you are already using ```ReactiveList<T>```* or ```ObservableCollection<T>``` the easiest and quickest way to try out dynamic data is to use the extension ```.ToObservableChangeSet()```  which produces an observable change set and subsequently enables Dynamic Data operators.
+
+For example if you have an existing reactive list ```ReactiveList<T> myList``` you can do something like this:
+
+```
+var myDerivedList = myList.ToObservableChangeSet()
+	.Filter(t=> t.Status = "Something")
+	.AsObservableList();
+```
+
+And voila you have create a filtered observable list. Or if you specify a key 
+```
+var myDerivedCache = myList.ToObservableChangeSet(t=>t.Id)
+	.Filter(t=> t.Status = "Something")
+	.AsObservableCache();
+```
+you have a derived observable cache.
+
+However I would only use this approach as a first step. Assuming ```myList``` is bound to a screen, then the observable change set it created and notified on the UI thread which I avoid for all operations except binding.  The other approach is to create a data source first and bind later.
+
+```
+var myList = new SourceList<T>() 
+var myDerivedList = myList.Filter(t=> t.Status = "Something").AsObservableList();
+```
+or similarly for the observable cache 
+```
+var myCache = new SourceCache<T, int>(t=>t.Id) 
+var myDerivedCache = myCache.Filter(t=> t.Status = "Something").AsObservableCache();
+```
+
+The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need to bind it is as simple as follows:
+
+```
+ReadOnlyObservableCollection<T> bindingData;
+var myBindingOperation = mySource
+		.Sort(SortExpressonComparer<T>.Ascending(t=>t.DateTime))
+		.ObserveOn(RxApp.MainThreadScheduler)
+		.Bind(out bindingData)
+		.Subscribe(); 
+```
+The API for the above is the same for cache and list.
+
+*NB: need to install DynamicData.ReactiveUI package to have this functionality on reactive list.
+
+## So what's the difference between an observable list and an observable cache
+
+I get asked this question a lot and the answer is really simple.  If you have a unique id, you should use 
+an observable cache as it is dictionary based which will ensure no duplicates can be added and it notifies on adds, updates and removes, whereas list allows duplicates and only has no concept of an update.
+
+There is another difference. The cache side of dynamic data is much more mature and has a wider range of operators. Having more operators is mainly because I found it easier to achieve good all round performance with the key based operators and do not want to add anything to Dynamic Data which intrinsically has poor performance.
+
+
