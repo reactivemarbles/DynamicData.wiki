@@ -52,7 +52,7 @@ var myConnection = myCache.Connect() //make the source an observable change set
 	.\\some other operation
 ```
 
-The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need to bind it as follows:
+The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need bind as follows:
 
 ```
 ReadOnlyObservableCollection<T> bindingData;
