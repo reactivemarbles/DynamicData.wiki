@@ -42,15 +42,17 @@ However I would only use this approach as a first step. Assuming ```myList``` is
 
 ```
 var myList = new SourceList<T>() 
-var myDerivedList = myList.Filter(t=> t.Status = "Something").AsObservableList();
+var myConnection = myList.Connect()//connect changes
+	.\\some other operation
 ```
 or similarly for the observable cache 
 ```
 var myCache = new SourceCache<T, int>(t=>t.Id) 
-var myDerivedCache = myCache.Filter(t=> t.Status = "Something").AsObservableCache();
+var myConnection = myCache.Connect() 
+	.\\some other operation
 ```
 
-The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need to bind it is as simple as follows:
+The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need to bind it as follows:
 
 ```
 ReadOnlyObservableCollection<T> bindingData;
