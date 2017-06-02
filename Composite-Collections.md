@@ -5,8 +5,8 @@ var a = new SourceList<int>();
 var b = new SourceList<int>();
 var c = new SourceList<int>();
 
-var inAll = a.Connect().Or(b.Connect()).Or(c.Connect());    //a logical OR
-var inAny = a.Connect().And(b.Connect()).And(c.Connect());  //a logical AND
+var inAny = a.Connect().Or(b.Connect()).Or(c.Connect());    //a logical OR
+var inAll = a.Connect().And(b.Connect()).And(c.Connect());  //a logical AND
 var inOnlyOne = a.Connect().Xor(b.Connect()).Xor(c.Connect());  //a logical Exclusive OR
 var inFirstAndNotAnyOther = a.Connect().Except(b.Connect()).Except(c.Connect());  //a logical Except. i.e. items in a and not (b or c)
 ```
