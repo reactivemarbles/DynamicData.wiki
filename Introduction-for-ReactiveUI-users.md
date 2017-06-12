@@ -1,7 +1,7 @@
 
 This document is targeted towards users who are currently using ReactiveUI and would like to know more about DynamicData, what it is and what benefits it can give.
 
-In this document I will not try to explain the range what dynamic data can do as this is well documented elsewhere. However if you are new to it all, here are some links to give you some insight into the breadth of what can be achieved when using the library.
+In this document I will not try to explain the range of what dynamic data can do as this is well documented elsewhere. However if you are new to it all, here are some links to give you some insight into the breadth of what can be achieved when using the library.
 
  - [Dynamic Data Homepage](https://github.com/RolandPheasant/DynamicData) - where the code lives.
  - [Dynamic Trader](https://github.com/RolandPheasant/DynamicData) - a dynamic data equivalent to reactive trader.
@@ -14,7 +14,7 @@ DynamicData is reactive collections based on Rx.Net.  The idea is you create a c
 
 ## What it is not
 
-Dynamic data collections are not an alternative implementation to ```ObservableCollection<T>```.   The architecture of it has been based first and foremost on domain driven concepts. The idea is you load and maintain your data in one of the provided collections which can then use operators to manipulate the data without the complexity of managing collections. It can be used to react to your collections however you want, be it binding to a screen or producing some other kind of notification. The collections can be connected to as many times as required and a single collection can in turn become there source of many other derived collections.
+Dynamic data collections are not an alternative implementation to ```ObservableCollection<T>```.   The architecture of it has been based first and foremost on domain driven concepts. The idea is you load and maintain your data in one of the provided collections which can then use operators to manipulate the data without the complexity of managing collections. It can be used to react to your collections however you want, be it binding to a screen or producing some other kind of notification. The collections can be connected to as many times as required and a single collection can in turn become the source of many other derived collections.
 
 ## For ReactiveUI users
   
@@ -38,7 +38,7 @@ var myDerivedCache = myList.ToObservableChangeSet(t=>t.Id)
 ```
 you have a derived observable cache.
 
-However I would only use this approach as a first step. Assuming ```myList``` is bound to a screen, then the observable change set it created and notified on the UI thread which I avoid for all operations except binding.  The other approach is to create a data source first and bind later.
+However I would only use this approach as a first step. Assuming ```myList``` is bound to a screen, then the observable change set is created and notified on the UI thread which I avoid for all operations except binding.  The other approach is to create a data source first and bind later.
 
 ```
 var myList = new SourceList<T>() 
@@ -52,7 +52,7 @@ var myConnection = myCache.Connect() //make the source an observable change set
 	.\\some other operation
 ```
 
-The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need bind as follows:
+The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need, bind as follows:
 
 ```
 ReadOnlyObservableCollection<T> bindingData;
