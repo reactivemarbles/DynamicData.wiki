@@ -24,14 +24,14 @@ If you are already using ```ReactiveList<T>```* or ```ObservableCollection<T>```
 
 For example if you have an existing reactive list ```ReactiveList<T> myList``` you can do something like this:
 
-```
+```cs
 var myDerivedList = myList.ToObservableChangeSet()
 	.Filter(t=> t.Status = "Something")
 	.AsObservableList();
 ```
 
 And voila you have create a filtered observable list. Or if you specify a key 
-```
+```cs
 var myDerivedCache = myList.ToObservableChangeSet(t=>t.Id)
 	.Filter(t=> t.Status = "Something")
 	.AsObservableCache();
@@ -40,13 +40,13 @@ you have a derived observable cache.
 
 However I would only use this approach as a first step. Assuming ```myList``` is bound to a screen, then the observable change set is created and notified on the UI thread which I avoid for all operations except binding.  The other approach is to create a data source first and bind later.
 
-```
+```cs
 var myList = new SourceList<T>() 
 var myConnection = myList.Connect() //make the source an observable change set
 	.\\some other operation
 ```
 or similarly for the observable cache 
-```
+```cs
 var myCache = new SourceCache<T, int>(t=>t.Id) 
 var myConnection = myCache.Connect() //make the source an observable change set
 	.\\some other operation
@@ -54,7 +54,7 @@ var myConnection = myCache.Connect() //make the source an observable change set
 
 The advantage of creating your own data sources is that they can be maintained on a background thread which frees up valuable main thread time. Then should there be a need, bind as follows:
 
-```
+```cs
 ReadOnlyObservableCollection<T> bindingData;
 var myBindingOperation = mySource
 		.Sort(SortExpressonComparer<T>.Ascending(t=>t.DateTime))
