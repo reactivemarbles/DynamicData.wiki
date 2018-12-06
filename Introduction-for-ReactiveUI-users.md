@@ -4,7 +4,7 @@ This document is targeted towards users who are currently using ReactiveUI and w
 In this document I will not try to explain the range of what dynamic data can do as this is well documented elsewhere. However if you are new to it all, here are some links to give you some insight into the breadth of what can be achieved when using the library.
 
  - [Dynamic Data Homepage](https://github.com/RolandPheasant/DynamicData) - where the code lives.
- - [Dynamic Trader](https://github.com/RolandPheasant/DynamicData) - a dynamic data equivalent to reactive trader.
+ - [Dynamic Trader](https://github.com/RolandPheasant/Dynamic.Trader) - a dynamic data equivalent to reactive trader.
  -  [The Snippets Project](https://github.com/RolandPheasant/DynamicData.Snippets) -  adhoc examples with unit tests which is used to answer questions from the community
 
 ## What is it
