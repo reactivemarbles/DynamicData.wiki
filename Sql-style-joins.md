@@ -16,10 +16,13 @@ var addressObservable =  address.Connect();
 The results of the underlying data can be combined as follows
 
 ```cs
-var personWithAddress = personObservable.InnerJoin(addressObservable , a => a.PersonId, (personKey, person, address) =>
-	            {
-	                return new PersonWithAddress(person, address);
-	            })
+var personWithAddress = personObservable.InnerJoin(
+    addressObservable,
+    a => a.PersonId,
+    (personKey, person, address) =>
+    {
+        return new PersonWithAddress(person, address);
+    })
 ```
 As data changes in Person or in Address a PersonWithAddress object will be produced when there is a matching record in both data sources.
 
