@@ -57,7 +57,7 @@ The advantage of creating your own data sources is that they can be maintained o
 ```cs
 ReadOnlyObservableCollection<T> bindingData;
 var myBindingOperation = mySource
-		.Sort(SortExpressonComparer<T>.Ascending(t=>t.DateTime))
+		.Sort(SortExpressionComparer<T>.Ascending(t=>t.DateTime))
 		.ObserveOn(RxApp.MainThreadScheduler)
 		.Bind(out bindingData)
 		.Subscribe(); 
