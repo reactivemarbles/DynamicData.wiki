@@ -11,7 +11,7 @@ var list = new SourceList<Person>();
 ```
 it can be sorted like this 
 ```cs
-var myComparer = SortExpressionComparer<Person>.Ascending(p => p.Name).ThenByAscending(p => p.Age
+var myComparer = SortExpressionComparer<Person>.Ascending(p => p.Name).ThenByAscending(p => p.Age);
 var sorted = list.Connect().Sort(myComparer);
 ```
 When the source list is amended the data is arranged into its correct position.  If your data is immutable this works like a charm and there is nothing to worry about.  
