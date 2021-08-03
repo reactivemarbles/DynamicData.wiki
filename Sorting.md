@@ -2,6 +2,9 @@ Perhaps one of the most common questions I am asked with dynamic data is about s
 
 The example here illustrates sorting an observable list only. The observable cache sorting options are almost identical and are not shown here.
 
+Note:
+When using the source cache, sort is only respected by the bind, page and virtualise operator. This is for performance reasons as the state is stored in a dictionary which has no concept of ordering. Therefore you should apply the sort immediately before Bind.
+
 ### The basics
 
 Out of the box sorting is simple. If you have the following observable list.
