@@ -1,5 +1,3 @@
-# Introducing SortAndBind
-
 ## The sort problem
 
 Sorting data for the observable cache side of Dynamic Data has always been a problematic area, and the current implementation of Sort is very expensive as it has to:
