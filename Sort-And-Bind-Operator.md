@@ -55,7 +55,9 @@ var newFastWay = myCache.SortAndBind(myList, comparer);
 ```
 This should clearly be an easy transition and Sort will remain a part of Dynamic Data for the foreseeable future so these changes can be applied gradually.  The one caveat is that whereas `ObserveOn(MainThreadScheduler)` is typically applied after `Sort` and before `Bind` it should now be applied before `SortAndBind`.
 
-The same treatment will be applied to `Virtualise` and `Page` very soon - watch this space,
+The same treatment will be applied to `Virtualise` and `Page` very soon - watch this space.
+
+I will also need to add overloads which enable the comparer to change ie. add `IObservable<IComparer<T>>` option.
 
 ## Additional Optimisations
 
