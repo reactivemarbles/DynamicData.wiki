@@ -47,11 +47,11 @@ var cache = new SoureCache<Person, string>();
 var oldSlowWay myCache.Sort(comparer).Bind(var our myList);
 
 // do this
-var newFastWay = myCache.SortAndBind(var our myList, comparer);
+var newFastWay = myCache.Connect().SortAndBind(var our myList, comparer);
 
 // or sort and bind to an arbitary list
 var myList = new List<Person>();
-var newFastWay = myCache.SortAndBind(myList, comparer);
+var newFastWay = myCache.Connect().SortAndBind(myList, comparer);
 ```
 This should clearly be an easy transition and Sort will remain a part of Dynamic Data for the foreseeable future so these changes can be applied gradually.  The one caveat is that whereas `ObserveOn(MainThreadScheduler)` is typically applied after `Sort` and before `Bind` it should now be applied before `SortAndBind`.
 
