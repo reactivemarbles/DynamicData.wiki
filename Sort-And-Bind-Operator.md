@@ -73,7 +73,7 @@ var options =new SortAndBindOptions
                 InitialCapacity = 10_000,
                 
                 // Use binary search when the result of the comparer is a pure function.
-                // This can work wonders but only is there are not inline mutations
+                // This can work performance wonders but only is there are no inline mutations
                 UseBinarySearch = true,
                 
                 //  When possible, should replace be used instead of remove and add.
