@@ -14,7 +14,7 @@ Here's the offending object:
 ```cs
 public interface ISortedChangeSet<TObject, TKey> : IChangeSet<TObject, TKey>
 {
-	// This is the container which contains a clone of inner state of the Sort operator.
+    // This is the container which contains a clone of inner state of the Sort operator.
     IKeyValueCollection<TObject, TKey> SortedItems { get; }
 }
 ```
@@ -66,8 +66,8 @@ The is an overload to additionally apply optimizations
 // optionally apply any combination of the following.
 var options =new SortAndBindOptions
             {
-	            // Applied to ReadonlyObservableCollection only. 
-	            // Can help speed up first time load if capacity is known
+	        // Applied to ReadonlyObservableCollection only. 
+	        // Can help speed up first time load if capacity is known
                 InitialCapacity = 10_000,
                 
                 // Use binary search when the result of the comparer is a pure function.
