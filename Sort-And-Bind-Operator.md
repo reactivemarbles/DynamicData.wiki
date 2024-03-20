@@ -85,7 +85,7 @@ var options =new SortAndBindOptions
 		ResetThreshold = 30
             };
 
-var newFastWay = myCache.SortAndBind(var our myList, comparer);
+var newFastWay = myCache.SortAndBind(var our myList, comparer, options);
 ```
 These should be self-explanatory.
 
