@@ -89,11 +89,10 @@ var newFastWay = myCache.SortAndBind(var our myList, comparer);
 ```
 These should be self-explanatory.
 
-##Benchmarks
+## Benchmarks
 
 For first time load
 
-**Initial population**
 
 | Method | Count | Mean         | Error        | StdDev       | Ratio | RatioSD | Gen0      | Gen1     | Gen2     | Allocated   | Alloc Ratio |
 |------- |------ |-------------:|-------------:|-------------:|------:|--------:|----------:|---------:|---------:|------------:|------------:|
