@@ -44,7 +44,7 @@ var comparer = SortExpressionComparer<T>.Ascending(p => p.Age).ThenByAscending(p
 var cache = new SoureCache<Person, string>();
 	
 // instead of this
-var oldSlowWay myCache.Sort(comparer).Bind(var our myList);
+var oldSlowWay myCache.Connect().Sort(comparer).Bind(var our myList);
 
 // do this
 var newFastWay = myCache.Connect().SortAndBind(var our myList, comparer);
