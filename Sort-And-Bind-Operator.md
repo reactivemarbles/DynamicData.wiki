@@ -78,9 +78,9 @@ var options =new SortAndBindOptions
                 // Some control suites do not support replace.
                 UseReplaceForUpdates = false,
 			
-				// The number of changes before a reset is fired.
-				// Adjusting this can speed up the binding
-				ResetThreshold = 30
+		// The number of changes before a reset is fired.
+		// Adjusting this can speed up the binding
+		ResetThreshold = 30
             };
 
 var newFastWay = myCache.SortAndBind(var our myList, comparer);
