@@ -91,6 +91,8 @@ These should be self-explanatory.
 
 ## Benchmarks
 
+Count = Number of items in the cache.
+
 For first time load
 
 
