@@ -44,10 +44,10 @@ var comparer = SortExpressionComparer<T>.Ascending(p => p.Age).ThenByAscending(p
 var cache = new SoureCache<Person, string>();
 	
 // instead of this
-var oldSlowWay myCache.Connect().Sort(comparer).Bind(var our myList);
+var oldSlowWay = myCache.Connect().Sort(comparer).Bind(out var myList);
 
 // do this
-var newFastWay = myCache.Connect().SortAndBind(var our myList, comparer);
+var newFastWay = myCache.Connect().SortAndBind(out var myList, comparer);
 
 // or sort and bind to an arbitary list
 var myList = new List<Person>();
@@ -61,12 +61,12 @@ I will also need to add overloads which enable the comparer to change ie. add `I
 
 ## Additional Optimisations
 
-The is an overload to additionally apply optimizations
+There is an overload to additionally apply optimizations:
 
 ```cs
 
 // optionally apply any combination of the following.
-var options =new SortAndBindOptions
+var options = new SortAndBindOptions
             {
 	        // Applied to ReadonlyObservableCollection only. 
 	        // Can help speed up first time load if capacity is known
