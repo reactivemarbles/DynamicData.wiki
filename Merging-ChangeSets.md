@@ -1,26 +1,3 @@
-# Contents
-
-- [Introduction](#introduction)
-- [Why Merge Doesn't Work](#why-merge-doesnt-work)
-- [MergeChangeSets vs MergeManyChangeSets](#mergechangesets-vs-mergemanychangesets)
-- [Conflict Resolution](#conflict-resolution)
-  - [IEqualityComparer&lt;TDestination&gt;](#iequalitycomparertdestination)
-  - [IComparer&lt;TDestination&gt;](#icomparertdestination)
-  - [IComparer&lt;TObject&gt; (MMCS only)](#icomparertobject-mmcs-only)
-- [Cache and List Variations](#cache-and-list-variations)
-- [Examples](#examples)
-  - [MergeChangeSets with a Collection of ChangeSets](#mergechangesets-with-a-collection-of-changesets)
-  - [MergeChangeSets with an Observable of ChangeSets](#mergechangesets-with-an-observable-of-changesets)
-  - [MergeChangeSets with Just Two Sources](#mergechangesets-with-just-two-sources)
-  - [MergeChangeSets with Conflict Resolution](#mergechangesets-with-conflict-resolution)
-  - [MergeManyChangeSets Basic Usage](#mergemanychangesets-basic-usage)
-  - [MergeManyChangeSets with Parent-Based Priority](#mergemanychangesets-with-parent-based-priority)
-  - [MergeManyChangeSets with Both Parent and Child Comparers](#mergemanychangesets-with-both-parent-and-child-comparers)
-  - [Cross-Form: List of Items with Cache Children](#cross-form-list-of-items-with-cache-children)
-- [Walkthroughs](#walkthroughs)
-  - [MergeChangeSets](#mergechangesets)
-  - [MergeManyChangeSets](#mergemanychangesets)
-
 # Introduction
 
 DynamicData has two operators for combining multiple Observable ChangeSets into one: `MergeChangeSets` and `MergeManyChangeSets`.  They both produce a single downstream changeset that reflects the union of everything happening upstream, but they take their inputs in different shapes and they both go well beyond what regular Rx `Merge` can do.
@@ -41,7 +18,60 @@ The two operators do the same job but consume their inputs differently:
 
 1) **`MergeChangeSets`** takes a known set of changeset observables.  You hand it a collection (or two observables, or an observable of observables) and it merges them.  Use this when the sources themselves are the things you have, and there's no parent collection driving them.
 
+    ```mermaid
+    flowchart LR
+        A[ChangeSet]
+        B[ChangeSet]
+        C[ChangeSet]
+        D[ChangeSet]
+        M[MergeChangeSets]
+        K[Key Conflict Resolution]
+        O[Merged ChangeSet]
+        A --> M
+        B --> M
+        C --> M
+        D --> M
+        M --> K
+        K --> O
+        style A fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style B fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style C fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style D fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style M fill:#b8e6b8,stroke:#333,stroke-width:1px,color:#000
+        style K fill:#b8d4f0,stroke:#333,stroke-width:1px,color:#000
+        style O fill:#e0b8e8,stroke:#333,stroke-width:1px,color:#000
+    ```
+
 1) **`MergeManyChangeSets`** takes a parent changeset plus a selector function.  For every item in the parent changeset, the selector returns a child changeset observable, and `MergeManyChangeSets` merges all of those children together.  When the parent adds an item, its child changeset joins the merge.  When the parent removes an item, its child changeset is unsubscribed and any of its contributed values are removed (or updated to the next-best source).
+
+    ```mermaid
+    flowchart LR
+        P[Parent ChangeSet]
+        S{{selector}}
+        A[Child ChangeSet]
+        B[Child ChangeSet]
+        C[Child ChangeSet]
+        M[MergeManyChangeSets]
+        K[Key Conflict Resolution]
+        O[Merged ChangeSet]
+        P --> S
+        S -.-> A
+        S -.-> B
+        S -.-> C
+        A --> M
+        B --> M
+        C --> M
+        M --> K
+        K --> O
+        style P fill:#ffb8b8,stroke:#333,stroke-width:1px,color:#000
+        style S fill:#ffd4a8,stroke:#333,stroke-width:1px,color:#000
+        style A fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style B fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style C fill:#fff0a8,stroke:#333,stroke-width:1px,color:#000
+        style M fill:#b8e6b8,stroke:#333,stroke-width:1px,color:#000
+        style K fill:#b8d4f0,stroke:#333,stroke-width:1px,color:#000
+        style O fill:#e0b8e8,stroke:#333,stroke-width:1px,color:#000
+    ```
 
 The rule of thumb:
 - If you have **N independent ChangeSet streams**, use `MergeChangeSets`.
