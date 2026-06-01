@@ -106,7 +106,7 @@ Used to prioritize between values when multiple sources have the same key.  When
 
 If you don't supply this comparer, the first value observed for a given key wins, and removal falls back to whichever value happens to be available next.
 
-## IComparer<TObject> (MMCS only)
+## IComparer<TObject> for Parent (MMCS only)
 
 `MergeManyChangeSets` has a parent variant that takes an additional `IComparer<TObject>` that operates on the **source** item, not the child value.  This lets you base priority on something about the parent (popularity, weight, position) rather than the child.  When two parents tie on the source comparer, the child comparer (if provided) is used as a tiebreaker.
 
